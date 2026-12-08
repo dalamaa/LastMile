@@ -1,0 +1,22 @@
+{
+  "name": "lastmile",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test",
+    "artifacts:download": "node scripts/download-phoenix-artifacts.mjs",
+    "demo:local": "node scripts/demo-local.mjs",
+    "validate:browser": "node scripts/browser-validation.mjs",
+    "validate:interruption": "node scripts/interruption-validation.mjs"
+  },
+  "dependencies": {
+    "@ellipsis-labs/rise": "0.14.1",
+    "litesvm": "1.6.3"
+  }
+}

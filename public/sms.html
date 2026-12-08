@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SMS trading — LastMile</title>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <header class="site-shell site-header"><a class="brand" href="/">LASTMILE</a><nav class="site-nav"><a href="/setup">Setup</a><a href="/lite">LastMile Lite</a><a href="/demo">Demo</a><a href="/developers">Developers</a></nav></header>
+  <main class="site-shell">
+    <section class="hero"><span class="eyebrow">A second execution channel</span><h1>When mobile data is gone, your native SMS app is the interface.</h1><p class="lead">SMS trading requires prior delegated authorization while online. The trader manually sends a bounded command; no automatic position management is performed.</p><div class="actions"><a class="button" href="/setup">Start with setup</a><a class="button secondary" href="/demo#sms">Try the interactive demo</a></div></section>
+    <section class="section">
+      <div class="grid">
+        <article class="card"><span class="label">Before disconnecting</span><h3>Authorize and expire</h3><p>Create a scoped Phoenix permission, set its allowed action count and expiry, then keep the capability secret. Revoke it when no longer needed.</p></article>
+        <article class="card"><span class="label">Command shape</span><h3>Small and explicit</h3><div class="code">LONG SOL 1 PIN 123456
+REDUCE SOL 0.5 PIN 123456
+CLOSE SOL PIN 123456</div><p>The verified sender resolves the synthetic account server-side. Price protection, expiry, Phoenix permission use and duplicate protection remain enforced.</p></article>
+        <article class="card"><span class="label">Twilio adapter</span><h3>Signed inbound webhook</h3><p>Configure Twilio to send an HTTP POST to <code>/api/sms/twilio/webhook</code>. LastMile verifies the Twilio signature, MessageSid, sender and PIN before resolving the server-side demo account.</p></article>
+      </div>
+      <div class="notice">Carrier delivery has been verified through a Twilio trial number. Public execution evidence still uses the authentic local LiteSVM Phoenix harness with synthetic collateral; mainnet submission remains disabled.</div>
+    </section>
+  </main>
+  <footer class="site-shell footer">LastMile Lite remains available at <a href="/lite">/lite</a> when any data connection is usable.</footer>
+</body>
+</html>

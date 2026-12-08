@@ -1,0 +1,67 @@
+{
+  "generatedAt": "2026-12-08T08:36:51.822Z",
+  "rpcUrl": "https://api.mainnet-beta.solana.com",
+  "extraction": "getAccountInfo(programData, encoding=base64), strip the 45-byte upgradeable-loader header",
+  "programs": [
+    {
+      "name": "phoenixEternal",
+      "filename": "phoenix_eternal.so",
+      "programId": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+      "programData": "B5ayDaz9HegiNZqYeBtcFqfZBVSGwjB2CJgHshoSfMQg",
+      "path": "artifacts/phoenix_eternal.so",
+      "deploymentSlot": "476706611",
+      "rpcContextSlot": 478926680,
+      "rawAccountBytes": 3624093,
+      "elfBytes": 3624048,
+      "sha256": "de072ffb995179fc20629f9eed1537ae43e02521edc0cba3d4c724d2409f4698"
+    },
+    {
+      "name": "ember",
+      "filename": "phoenix_ember.so",
+      "programId": "EMBERpYNE6ehWmXymZZS2kiFmCa9V5dp14e1iduM5qy",
+      "programData": "FMQDVS8VXVWiDDpLce8XBC7UyUqye4x6nFABARvoKkjS",
+      "path": "artifacts/phoenix_ember.so",
+      "deploymentSlot": "395020704",
+      "rpcContextSlot": 478926692,
+      "rawAccountBytes": 91525,
+      "elfBytes": 91480,
+      "sha256": "cbf33bb02b0f6b30dcc8083e80ee7e3e9565647236b084074fc754aa6753ded0"
+    },
+    {
+      "name": "flight",
+      "filename": "phoenix_flight.so",
+      "programId": "F1ightu9cujFYo34k9CabifLrJT8qzfDVM2Q7BqhJn2W",
+      "programData": "Do1Vzg6jQ8fGBA32n9NZ4XEjPz4F9H5TLyZUJZyhPk9Y",
+      "path": "artifacts/phoenix_flight.so",
+      "deploymentSlot": "476744910",
+      "rpcContextSlot": 478926693,
+      "rawAccountBytes": 270837,
+      "elfBytes": 270792,
+      "sha256": "4346e812ddcd996c2d924a462099f73e27a61e0416ee181343b4621c47f27b08"
+    },
+    {
+      "name": "hawkeye",
+      "filename": "phoenix_hawkeye.so",
+      "programId": "RiSeVw3ZjNfsaXPRb4mgaqYaEEt41pNNJoDvVh7pgQj",
+      "programData": "Gv1WgG864CQqF5vedJVbpnhpRpRbTW1A7SyARzSw9B4Y",
+      "path": "artifacts/phoenix_hawkeye.so",
+      "deploymentSlot": "466314629",
+      "rpcContextSlot": 478926695,
+      "rawAccountBytes": 798565,
+      "elfBytes": 798520,
+      "sha256": "20ce7b3580d8ead7000778c7f1622c9d1e4df0525e68b39bb34ff6822795dd84"
+    },
+    {
+      "name": "flicker",
+      "filename": "phoenix_flicker.so",
+      "programId": "FLickryJ5sBSyBRj7sSzMnsP93jvPxEqNKjvG49q9CEU",
+      "programData": "EEQUmgjpA756qT8yThPRTABSAcThnPhgXhqMKitkpT5V",
+      "path": "artifacts/phoenix_flicker.so",
+      "deploymentSlot": "471966393",
+      "rpcContextSlot": 478926699,
+      "rawAccountBytes": 564285,
+      "elfBytes": 564240,
+      "sha256": "54dd251a33a678519163264249160ab6f3d7d0ef1b93ec576483aa364e4c4208"
+    }
+  ]
+}

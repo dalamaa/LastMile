@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <meta name="description" content="LastMile is a transport-independent execution gateway for Solana perpetual traders when conventional internet access fails.">
+  <title>LastMile — Markets don't go offline when you do</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="LastMile home"><span class="brand-mark">/</span><span>LastMile</span></a>
+      <nav class="nav-tabs" aria-label="Primary navigation">
+        <button type="button" class="nav-tab active" data-view="workspace">Workspace</button>
+        <button type="button" class="nav-tab" data-view="sms">SMS trading</button>
+        <button type="button" class="nav-tab" data-view="evidence">Execution proof</button>
+      </nav>
+      <span class="status-chip"><span class="status-dot"></span> Gateway online</span>
+    </header>
+
+    <main id="top">
+      <section class="hero section-pad">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Solana perpetual execution gateway</p>
+          <h1>Markets don't go offline<br><em>when you do.</em></h1>
+          <p class="hero-lede">A manually invoked alternative execution channel for traders whose normal trading platform is out of reach. Sign locally. Deliver over the channel that still works.</p>
+          <div class="hero-actions">
+            <button type="button" class="button primary" data-view="workspace">Open workspace <span aria-hidden="true">→</span></button>
+            <button type="button" class="button ghost" data-view="evidence">Inspect execution proof</button>
+          </div>
+          <div class="trust-row">
+            <span><span class="trust-icon">✓</span> User-authorized only</span>
+            <span><span class="trust-icon">✓</span> Relay never holds owner key</span>
+            <span><span class="trust-icon">✓</span> $0 demo infrastructure</span>
+          </div>
+        </div>
+        <div class="hero-signal" aria-label="Transport independent execution diagram">
+          <div class="signal-topline"><span>LASTMILE ROUTER</span><span class="mono">01 / 04</span></div>
+          <div class="signal-flow">
+          <div class="flow-node"><span class="node-icon">▣</span><strong>Trader</strong><small>explicit authorization</small></div>
+            <div class="flow-arrow"><span></span><span></span><span></span></div>
+            <div class="flow-node accent"><span class="node-icon">↗</span><strong>Relay</strong><small>untrusted courier</small></div>
+            <div class="flow-arrow"><span></span><span></span><span></span></div>
+            <div class="flow-node"><span class="node-icon">◇</span><strong>Phoenix</strong><small>authentic execution</small></div>
+          </div>
+          <div class="signal-footer"><span class="pulse"></span> transport independent <span class="signal-separator">•</span> explicit instruction required</div>
+        </div>
+      </section>
+
+      <section class="proof-strip section-pad" aria-label="Product proof points">
+        <div><span class="proof-value">04</span><span class="proof-label">Phoenix programs<br>loaded locally</span></div>
+        <div><span class="proof-value">1×</span><span class="proof-label">scoped permission<br>per SMS action</span></div>
+        <div><span class="proof-value">0</span><span class="proof-label">owner private keys<br>at the relay</span></div>
+        <div><span class="proof-value">∞</span><span class="proof-label">transport adapters<br>by design</span></div>
+      </section>
+
+      <section id="workspace" class="workspace section-pad view-panel active">
+        <div class="section-heading"><div><p class="eyebrow">Execution workspace</p><h2>Manual control, even at the edge.</h2></div><div><button class="button text-button" id="resetDemo">Reset my demo</button><span class="environment-badge"><span class="status-dot"></span> LOCAL AUTHENTIC DEMO</span></div></div>
+        <div class="notice warning"><span class="notice-icon">!</span><div><strong>Read the environment label.</strong> Local actions below execute real Phoenix instructions inside LiteSVM against synthetic collateral. They are not mainnet trades.</div></div>
+        <div class="workspace-grid">
+          <div class="workspace-main">
+            <article class="card market-card">
+              <div class="card-top"><div><span class="card-kicker">Market</span><h3>SOL <span class="muted">/ USD-PERP</span></h3></div><button class="icon-button" id="refreshMarket" aria-label="Refresh live market">↻</button></div>
+              <div class="market-stats"><div><span class="stat-label">Mainnet reference</span><strong id="marketPrice">—</strong></div><div><span class="stat-label">24h change</span><strong class="positive" id="marketChange">—</strong></div><div><span class="stat-label">source</span><strong class="mono small" id="marketSource">Phoenix REST</strong></div></div>
+              <p class="data-note" id="marketNote">Fetching live public market data on demand. No background polling.</p>
+            </article>
+
+            <article class="card positions-card">
+              <div class="card-top"><div><span class="card-kicker">Position state</span><h3>One account, two views</h3></div><button class="button text-button" id="refreshPosition">Refresh local</button></div>
+              <div class="position-columns"><div class="position-pane"><div class="pane-label"><span class="live-dot"></span> Public Phoenix read</div><label class="field-label" for="authority">Wallet authority</label><div class="inline-field"><input id="authority" placeholder="Paste public key" inputmode="text"><button type="button" class="button mini" id="loadLivePosition">Look up</button></div><pre class="data-output" id="livePosition">No authority supplied.</pre></div><div class="position-pane local-pane"><div class="pane-label"><span class="local-dot"></span> Demo trading account</div><div class="position-number" id="localPositionSize">—</div><div class="position-side" id="localPositionSide">Loading local state</div><div class="position-meta" id="localPositionMeta">Synthetic collateral · local only</div></div></div>
+            </article>
+
+            <article class="card receipts-card"><div class="card-top"><div><span class="card-kicker">Receipts</span><h3>Recoverable execution history</h3></div><button class="button text-button" id="refreshReceipts">Refresh</button></div><div id="receipts" class="receipt-list"><div class="empty-state">No gateway receipts yet.</div></div></article>
+          </div>
+
+          <aside class="trade-column">
+            <article class="card trade-card primary-order"><div class="card-kicker">Place an order</div><h3>Sign and submit order</h3><div class="trade-tabs browser-side-tabs" role="tablist" aria-label="Order direction"><button type="button" class="trade-tab active" data-browser-side="LONG">Long</button><button type="button" class="trade-tab" data-browser-side="SHORT">Short</button></div><div class="form-grid"><label class="field-label" for="tradeQuantity">Quantity <span class="muted">SOL</span><input id="tradeQuantity" type="number" min="0.01" step="0.01" value="1"></label><label class="field-label" for="tradePrice">Price protection <span class="muted">USD</span><input id="tradePrice" type="number" min="1" step="0.01" value="200"></label></div><div class="authorization-box"><span class="lock-icon">⌁</span><div><strong>Signed in your browser</strong><p>The complete order is signed locally. The relay receives authorized bytes only; no production wallet key reaches LastMile.</p></div></div><button type="button" class="button primary full" id="executeBrowser">Submit demo order <span aria-hidden="true">→</span></button><pre id="browserResult" class="data-output tall">Ready for your order.</pre><p class="button-note">Demo trading account · synthetic collateral · authentic local Phoenix execution only.</p></article>
+            <article class="card transport-card"><div class="card-kicker">When data is unavailable</div><h3>Use SMS trading</h3><p class="data-note">Send a bounded, manually authorized command through the same gateway. Carrier delivery is simulated in this demo.</p><button type="button" class="button ghost full" data-view="sms">Open SMS trading <span aria-hidden="true">→</span></button></article>
+            <article class="side-note"><div class="side-note-mark">↯</div><div><strong>Built for the last mile</strong><p>Static assets are cached. No chart, websocket or background poll is needed to authorize a trade.</p></div></article>
+          </aside>
+        </div>
+      </section>
+
+      <section id="sms" class="sms-section section-pad view-panel">
+        <div class="section-heading"><div><p class="eyebrow">LastMile SMS</p><h2>Short message. Strict grammar. Bounded power.</h2></div><span class="environment-badge purple"><span class="status-dot"></span> INTERACTIVE INGRESS</span></div>
+        <div class="notice info"><span class="notice-icon">i</span><div><strong>Twilio carrier adapter.</strong> A real inbound SMS is accepted only from Twilio’s signed HTTPS webhook, then passed to the same command validator and authentic local Phoenix delegated-execution pipeline. Sender numbers are redacted in the public proof.</div></div>
+        <div class="sms-grid"><article class="card sms-console"><div class="console-top"><span class="console-label">TWILIO INGRESS / SMS</span><span class="mono">UTF-8 · 240 bytes max</span></div><div class="message-bubble inbound"><span class="bubble-label">TRADER · now</span><p id="smsPreview">LONG SOL 1 PIN 123456</p></div><div class="sms-compose"><label class="field-label" for="smsCommand">Command</label><textarea id="smsCommand" rows="3">LONG SOL 1 PIN 123456</textarea><div class="grammar-help">Carrier trade: <code>LONG|SHORT|REDUCE|CLOSE SOL [qty] PIN [six digits]</code><br>Server-side price guard, expiry and account resolution remain enforced.</div><button class="button primary full" id="sendSms">Run local demo ingress <span aria-hidden="true">→</span></button></div></article><article class="card sms-proof"><div class="card-kicker">Permission proof</div><h3>One action, one capability.</h3><div class="permission-stack"><div><span class="permission-key">scope</span><strong>POSITION_AUTHORITY</strong></div><div><span class="permission-key">allowed uses</span><strong>1</strong></div><div><span class="permission-key">owner key at relay</span><strong class="positive">NO</strong></div><div><span class="permission-key">exact SMS fields bound on-chain</span><strong class="negative">NO</strong></div></div><p class="data-note">Phoenix permission accounts bound capability and usage in the verified local test. They do not currently encode the exact market, side, size or price from an SMS command.</p><button class="button secondary full" id="runReplay">Run exhausted-permission test</button><pre id="smsResult" class="data-output tall">Awaiting command.</pre></article><article class="card twilio-proof"><div class="card-top"><div><span class="card-kicker">Twilio live inbox</span><h3>Carrier event and receipt</h3></div><button class="button text-button" id="refreshTwilio">Refresh</button></div><p class="data-note">This panel is visitor-scoped. It shows the signed inbound message, interpretation, before/after position and local receipt. Sender numbers and authorization tokens are redacted.</p><pre id="twilioResult" class="data-output tall">No Twilio SMS received for this demo session.</pre></article></div>
+      </section>
+
+      <section id="evidence" class="evidence-section section-pad view-panel">
+        <div class="section-heading"><div><p class="eyebrow">Technical evidence</p><h2>What is real, what is bounded, what is next.</h2></div><button class="button secondary" id="loadEvidence">Refresh evidence</button></div>
+        <div class="evidence-grid"><article class="card evidence-card wide"><div class="card-kicker">Execution boundary</div><h3>Authentic local Phoenix lifecycle</h3><div class="timeline"><div class="timeline-step done"><span>01</span><div><strong>Load</strong><p>Deployed Eternal, Ember, Flight and Hawkeye ELF artifacts.</p></div></div><div class="timeline-step done"><span>02</span><div><strong>Browser sign</strong><p>The synthetic taker1 browser proof signs the complete transaction message locally; the relay receives only signed bytes.</p></div></div><div class="timeline-step done"><span>03</span><div><strong>Execute</strong><p>Open, reduce and close mutate Phoenix position state in LiteSVM.</p></div></div><div class="timeline-step pending"><span>04</span><div><strong>Mainnet relay</strong><p>Signed-transaction courier contract is wired; submit is disabled by default.</p></div></div></div></article><article class="card evidence-card"><div class="card-kicker">Program provenance</div><h3>Artifact manifest</h3><pre id="artifactManifest" class="data-output tall">Loading manifest…</pre></article><article class="card evidence-card"><div class="card-kicker">Authorization model</div><h3>Relay is a courier</h3><ul class="evidence-list"><li><span class="list-check">✓</span><span>Browser proof signs a complete transaction message locally with synthetic collateral.</span></li><li><span class="list-check">✓</span><span>Phoenix delegated instruction uses a one-use permission account in the local proof.</span></li><li><span class="list-check">!</span><span>Compact signed intents are not Phoenix-native authorization today.</span></li><li><span class="list-check">!</span><span>Unknown RPC status remains unknown; no automatic rebuild.</span></li><li><span class="list-check">!</span><span>SMS remains simulated carrier delivery.</span></li></ul></article><article class="card evidence-card"><div class="card-kicker">Public browser measurements</div><h3>Measured at the edge</h3><p class="data-note">Chrome CDP run against this HTTPS deployment. Body bytes and encoded transfer are reported separately; 128/64/16 Kbps are true link rates.</p><pre class="data-output">Page load&#10;128 Kbps   8.76 s   54,660 B body / 46,399 B encoded&#10;64 Kbps   11.11 s   54,621 B body / 46,360 B encoded&#10;16 Kbps   30.28 s   54,698 B body / 46,437 B encoded&#10;1,024 Kbps + 1,200 ms   9.22 s   54,624 B body / 46,356 B encoded&#10;&#10;Signed workflow&#10;2,457 B request · 15,186 B body / 16,424 B encoded&#10;browser sign · tamper rejected · 0 → 100 base lots · retry duplicate</pre><p class="button-note">No equivalent authenticated Phoenix UI comparison was available; no superiority claim is made.</p></article><article class="card evidence-card wide developer-proof"><div class="card-kicker">Developer control</div><h3>Server-side fixture execution</h3><p class="data-note">Kept here for reproducibility only. Customer orders should use the browser-signing card above.</p><div class="trade-tabs" role="tablist" aria-label="Developer order mode"><button type="button" class="trade-tab active" data-action="LONG">Long</button><button type="button" class="trade-tab" data-action="SHORT">Short</button><button type="button" class="trade-tab" data-action="REDUCE">Reduce</button><button type="button" class="trade-tab" data-action="CLOSE">Close</button></div><div class="form-grid"><label class="field-label" for="fixtureQuantity">Quantity <span class="muted">SOL</span><input id="fixtureQuantity" type="number" min="0.01" step="0.01" value="1"></label><label class="field-label" for="fixturePrice">Price protection <span class="muted">USD</span><input id="fixturePrice" type="number" min="1" step="0.01" value="200"></label></div><button type="button" class="button secondary" id="executeLocal">Run developer fixture <span aria-hidden="true">→</span></button></article><article class="card evidence-card wide"><div class="card-kicker">Gateway contract</div><h3>One pipeline, many transports</h3><div class="architecture-row"><div class="arch-item"><span class="arch-number">A</span><strong>Lite</strong><small>browser sign → relay</small></div><div class="arch-line"></div><div class="arch-item active"><span class="arch-number">B</span><strong>SMS demo</strong><small>parse → scoped delegate</small></div><div class="arch-line"></div><div class="arch-item"><span class="arch-number">C</span><strong>Future adapter</strong><small>same gateway contract</small></div></div></article></div>
+      </section>
+    </main>
+
+    <footer class="footer section-pad"><div><a class="brand" href="#top"><span class="brand-mark">/</span><span>LastMile</span></a><p>Connectivity-resilient execution for Solana perps.</p></div><div class="footer-meta"><span>Built for the Solana Perps & Prediction Markets Hackathon</span><span class="mono">v0.1 · $0 infra</span></div></footer>
+  </div>
+  <script type="module" src="/app.js?v=twilio-poll-v2"></script>
+</body>
+</html>
