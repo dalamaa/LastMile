@@ -71,13 +71,90 @@ async function refreshMarket() {
   }
 }
 
+function redactClientText(value) {
+  return String(value || "")
+    .replace(/\bPIN\s+\d{6}\b/gi, "PIN ••••••")
+    .replace(/\bAUTH\s+[A-Z0-9-]+\b/gi, "AUTH ••••••");
+}
+
+function redactClientValue(value) {
+  if (typeof value === "string") return redactClientText(value);
+  if (Array.isArray(value)) return value.map(redactClientValue);
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, redactClientValue(child)]));
+  return value;
+}
+
+function positionSol(position) {
+  if (!position || position.baseLots == null) return "—";
+  return `${Math.abs(Number(position.baseLots) / 100).toFixed(2)} SOL`;
+}
+
+function setVerification(prefix, key, value) {
+  const mark = $(`#${prefix}${key}Mark`);
+  const label = $(`#${prefix}${key}`);
+  if (!mark || !label) return;
+  mark.textContent = value === true ? "✓" : value === false ? "×" : "—";
+  mark.classList.toggle("verification-good", value === true);
+  mark.classList.toggle("verification-bad", value === false);
+  label.textContent = value === true ? "Verified" : value === false ? "Not verified" : "Not recorded";
+  label.classList.toggle("negative", value === false);
+  label.classList.toggle("positive", value === true);
+  if (value !== true && value !== false) label.classList.remove("negative", "positive");
+}
+
+function formatRecordedAt(value) {
+  if (!value) return "recorded event";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "recorded event" : `recorded ${date.toLocaleString()}`;
+}
+
+function renderJudgeEvidence(events) {
+  const success = events.find((event) => event.status === "confirmed" && event.signatureVerified === true && event.senderVerified === true && event.pinValidated === true && event.receipt);
+  const rejected = [...events].reverse().find((event) => event.status === "rejected");
+
+  setVerification("judgeSuccess", "Signature", success?.signatureVerified);
+  setVerification("judgeSuccess", "Sender", success?.senderVerified);
+  setVerification("judgeSuccess", "Pin", success?.pinValidated);
+  $("#judgeSuccessStatus").textContent = success ? "Confirmed" : "No record";
+  $("#judgeSuccessStatus").classList.toggle("is-empty", !success);
+  $("#judgeSuccessBefore").textContent = positionSol(success?.before || success?.receipt?.before);
+  $("#judgeSuccessAfter").textContent = positionSol(success?.after || success?.receipt?.after);
+  $("#judgeSuccessExecution").textContent = success?.receipt ? "Local Phoenix receipt · scoped permission path" : "Waiting for the recorded receipt.";
+  $("#judgeSuccessMeta").textContent = success ? `${formatRecordedAt(success.receivedAt)} · carrier command redacted in the public view.` : "No authenticated success record is available to this visitor session.";
+
+  setVerification("judgeRejected", "Signature", rejected?.signatureVerified);
+  setVerification("judgeRejected", "Sender", rejected?.senderVerified);
+  setVerification("judgeRejected", "Pin", rejected?.pinValidated);
+  const liveRejectedSummary = $("#liveRejectedSummary");
+  if (liveRejectedSummary) {
+    if (!rejected) {
+      liveRejectedSummary.textContent = "No live rejected event is available to this visitor session.";
+    } else {
+      const check = (value) => value === true ? "verified" : value === false ? "not verified" : "not recorded";
+      liveRejectedSummary.textContent = `Latest live record: signature ${check(rejected.signatureVerified)} · sender ${check(rejected.senderVerified)} · PIN ${check(rejected.pinValidated)} · rejected before Phoenix. ${formatRecordedAt(rejected.receivedAt)}.`;
+    }
+  }
+}
+
 function renderReceipt(receipt) {
   if (!receipt) return;
   const list = $("#receipts");
   if (list.querySelector(".empty-state")) list.innerHTML = "";
   const row = document.createElement("div");
   row.className = "receipt-row";
-  row.innerHTML = `<span class="receipt-dot"></span><div class="receipt-main"><strong>${receipt.command || receipt.executionId || "Signed transaction"}</strong><small>${receipt.receipt?.executionId || receipt.idempotencyKey || "receipt recovered"}</small></div><span class="receipt-status">${receipt.status || "received"}</span>`;
+  const dot = document.createElement("span");
+  dot.className = "receipt-dot";
+  const main = document.createElement("div");
+  main.className = "receipt-main";
+  const title = document.createElement("strong");
+  title.textContent = redactClientText(receipt.command || receipt.executionId || "Signed transaction");
+  const detail = document.createElement("small");
+  detail.textContent = receipt.receipt?.mode === "scoped-phoenix-permission" ? "Phoenix local permission receipt" : "receipt recovered";
+  main.append(title, detail);
+  const status = document.createElement("span");
+  status.className = "receipt-status";
+  status.textContent = receipt.status || "received";
+  row.append(dot, main, status);
   list.prepend(row);
 }
 
@@ -98,23 +175,9 @@ async function refreshTwilioEvents() {
   twilioRefreshInFlight = true;
   try {
     const body = await api("/api/sms/events", { cache: "no-store" });
-    const latest = body.events?.[0];
-    output.textContent = latest ? JSON.stringify({
-      source: "Twilio signed inbound webhook",
-      command: latest.command,
-      interpretation: latest.interpretation,
-      senderVerified: latest.senderVerified,
-      pinValidated: latest.pinValidated,
-      signatureVerified: latest.signatureVerified,
-      status: latest.status,
-      before: latest.before,
-      after: latest.after,
-      receipt: latest.receipt,
-      reply: latest.reply,
-      eventKey: latest.eventKey,
-      receivedAt: latest.receivedAt,
-      error: latest.error,
-    }, null, 2) : "No Twilio SMS received for this demo session.";
+    const events = body.events || [];
+    renderJudgeEvidence(events);
+    output.textContent = events[0] ? "Latest carrier event is rendered in the verified evidence panel above. Sensitive identifiers and receipt internals stay hidden here." : "No Twilio SMS received for this demo session.";
   } catch (error) {
     output.textContent = `Twilio proof unavailable:\n${error.message}`;
   } finally {
@@ -223,11 +286,11 @@ $("#executeBrowser").addEventListener("click", async () => {
 
 $("#sendSms").addEventListener("click", async () => {
   const command = $("#smsCommand").value.trim();
-  $("#smsPreview").textContent = command;
+  $("#smsPreview").textContent = redactClientText(command);
   $("#smsResult").textContent = "Validating grammar, expiry and bounded capability…";
   try {
     const body = await api("/api/sms/command", { method: "POST", body: JSON.stringify({ command }) });
-    $("#smsResult").textContent = JSON.stringify(body, null, 2);
+    $("#smsResult").textContent = JSON.stringify(redactClientValue(body), null, 2);
     renderReceipt(body);
     await refreshLocalPosition();
     await refreshReceipts();

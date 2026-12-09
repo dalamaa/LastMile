@@ -8,3 +8,8 @@ npm-debug.log*
 .lastmile-state/
 media/
 *.log
+
+# Review renders remain local; approved original evidence assets live under public/evidence/original/.
+review-output/
+# Legacy local duplicates are not used by the application.
+public/evidence/review-only/
